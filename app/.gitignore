@@ -1,0 +1,47 @@
+/chromadb/
+
+# --- ENTORNO PYTHON ---
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# --- ARCHIVOS DE ENTORNO ---
+.env
+.env.*
+
+# --- BASES DE DATOS CHROMA (todas las versiones) ---
+chroma_*/
+chromadb/
+chroma_server_data/
+chroma_agricultural/
+chroma_agricultural_ultimate/
+*/binary_backup/
+*chroma.sqlite3
+*.sqlite3
+*.db
+*.bin
+*.pickle
+
+# --- DOCUMENTOS / ENTRADAS RAG ---
+documents_*/
+documents*/
+documents_arroz/
+documents_trigo/
+documents_lentejas/
+documents_porotos/
+
+# --- EXPORTS Y BACKUPS ---
+exports/
+export_*/
+*_export*/
+*_backup*/
+trigo_database_export_final/
+
+# --- LOGS ---
+*.log
+
+# --- WORKSPACE ---
+*.code-workspace

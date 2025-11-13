@@ -1,0 +1,32 @@
+# Logs y temporales
+*.log
+*.tmp
+*.swp
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+
+# Entornos / secretos
+.env
+config/backend.env
+
+# Datos y cachés de OpenWebUI / Chroma / sqlite
+data/
+app/chromadb
+app/photorec.se2
+
+# Bases de datos generales
+*.sqlite3
+*.bin
+*.lock
+
+# IDE / editor
+.vscode/
+.idea/
+
+# Otros
+*.pid

@@ -1,0 +1,48 @@
+services:
+  fastapi:
+    build:
+      context: /home/malezainia1/openwebui/app
+    env_file:
+      - /home/malezainia1/openwebui/config/backend.env
+    volumes:
+      - /home/malezainia1/openwebui/app:/app:ro
+    depends_on:
+      - chromadb
+    networks:
+      - backend
+
+  openwebui:
+    image: ghcr.io/open-webui/open-webui:latest
+    environment:
+      - WEBUI_PORT=8080
+      - ENABLE_OPENAI_API=false
+      - OPENAI_API_BASE_URLS=http://fastapi:8000
+    volumes:
+      - /home/malezainia1/openwebui/data/openwebui:/app/backend/data
+    networks:
+      - backend
+
+  chromadb:
+    image: ghcr.io/chroma-core/chroma:latest
+    volumes:
+      - /home/malezainia1/openwebui/data/chromadb:/data
+    environment:
+      - ALLOW_RESET=false
+    networks:
+      - backend
+
+  proxy:
+    image: haproxy:2.9
+    ports:
+      - "80:80"
+    volumes:
+      - /home/malezainia1/openwebui/haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro
+    depends_on:
+      - fastapi
+      - openwebui
+    networks:
+      - backend
+
+networks:
+  backend:
+    driver: bridge
